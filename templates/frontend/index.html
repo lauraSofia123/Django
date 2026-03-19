@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios API</title>
+
+    <link rel="stylesheet" href="{% static 'frontend/style.css' %}">
+</head>
+<body>
+
+<h1>Usuarios</h1>
+
+<div>
+    <button id="load-users">Cargar usuarios</button>
+    <span id="users-state"></span>
+</div>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Nombre</th>
+            <th>Activo</th>
+            <th>Staff</th>
+        </tr>
+    </thead>
+    <tbody id="users-table-body"></tbody>
+</table>
+
+<h2>Buscar usuario por ID</h2>
+<form id="search-form">
+    <input name="user-id" type="number" placeholder="ID del usuario" required>
+    <button type="submit">Buscar</button>
+</form>
+
+<pre id="user-detail"></pre>
+
+<h2>Crear usuario</h2>
+<form id="create-form">
+    <input name="username" placeholder="Username" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="first_name" placeholder="Nombre" required>
+    <input name="last_name" placeholder="Apellido" required>
+    <input name="password" type="password" placeholder="Password" required>
+
+    <label>
+        <input name="is_staff" type="checkbox"> Staff
+    </label>
+
+    <label>
+        <input name="is_active" type="checkbox" checked> Activo
+    </label>
+
+    <button type="submit">Crear</button>
+</form>
+
+<pre id="create-result"></pre>
+
+<script src="{% static 'frontend/app.js' %}"></script>
+
+</body>
+</html>
